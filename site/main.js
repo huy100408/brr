@@ -10,7 +10,7 @@ try { await document.fonts.load('900 48px Nunito'); scene = makeScene(canvas, { 
 if (scene && film) {
   // Frame-by-frame rendering for the video: the picture depends only on what's passed in.
   root.classList.add('film');
-  window.film = (st, w, h) => { scene.resize(w, h, 1); const c = scene.draw({ look: { x: 0, y: 0 }, poke: 99, spin: 0, hold: 0, clear: 0, run: st.t, ...st }); document.body.style.background = `linear-gradient(${c.skyTop}, ${c.skyLow})`; };
+  window.film = (st, w, h) => { scene.resize(w, h, 1); const c = scene.draw({ look: { x: 0, y: 0 }, poke: 99, spin: 0, hold: 0, clear: 0, run: st.t, ...st }); document.body.style.background = `linear-gradient(${c.skyTop}, ${c.skyLow}) fixed`; };
   window.ready = true;
 } else if (scene) {
   const parts = [...document.querySelectorAll('section')];

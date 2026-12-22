@@ -112,8 +112,10 @@ export function makeScene(canvas, { film = false } = {}) {
     const dist = (tall ? 13.6 : 10.4) / K('zoom'), half = Math.tan(cam.fov / 2 * Math.PI / 180) * dist, shift = tall ? 0 : side * half * cam.aspect * 0.42;
     const roll = K('tilt');
     p.root.position.set(shift, hop * 0.55 + hold * 0.9 + air * Math.sin(t * 2.1) * 0.09 + roll * 0.35, 0);
-    p.root.rotation.y = K('spin') + st.spin + st.look.x * 0.2 * (1 - roll); p.root.rotation.x = st.look.y * 0.06;
-    const centre = tall ? 1.0 - half * 0.42 : 1.0 + K('low') * half * 0.36; cam.position.set(0, centre + 0.45, dist); cam.lookAt(0, centre, 0);
+    p.root.rotation.y = K('spin') + st.spin + st.look.x * 0.2 * (1 - roll); p.root.rotation.x = st.look.y * 0.06; p.root.visible = !st.hide;
+    const centre = tall ? 1.0 : 1.0 + K('low') * half * 0.36;
+    // Tall screens slide the picture up to make room for text. Moving the camera down would put it under the waves.
+    if (tall) cam.setViewOffset(W, H, 0, (0.42 + 0.1 * K('low')) * H / 2, W, H); else cam.clearViewOffset(); cam.position.set(0, centre + 0.45, dist); cam.lookAt(0, centre, 0);
 
     const drop = alt * alt * 60; world.position.y = -drop; world.visible = drop < 34;
     floe.position.set(shift, Math.sin(t * 1.2) * 0.03 - bump * 0.18, 0); floe.scale.setScalar(1 - 0.36 * heat); floe.rotation.y = Math.sin(t * 0.3) * 0.03;
