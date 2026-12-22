@@ -1,11 +1,16 @@
 <p align="center"><img src="docs/icon.png" width="150" alt="Brr icon: a penguin with a jetpack"></p>
 <h1 align="center">Brr</h1>
 <p align="center">Keeps your Mac cool and runs Roblox at 144 FPS on a 60 Hz MacBook.</p>
+<p align="center"><a href="https://huy100408.github.io/brr/"><b>See the penguin in 3D</b></a></p>
 <p align="center"><img src="docs/boost.gif" width="280" alt="The penguin takes off, hovers in the night sky, then lands"> <img src="docs/roblox.png" width="560" alt="The Roblox tab"></p>
 
 ## Install
 
-Download `Brr.zip` from [Releases](https://github.com/huy100408/brr/releases/latest), unzip it, and drag Brr to Applications. It's notarized by Apple. Needs an Apple Silicon Mac on macOS 14 or newer.
+```sh
+brew install --cask huy100408/tap/brr
+```
+
+Or download `Brr.zip` from [Releases](https://github.com/huy100408/brr/releases/latest), unzip it, and drag Brr to Applications. It's notarized by Apple. Needs an Apple Silicon Mac on macOS 14 or newer.
 
 ## What it does
 
@@ -38,5 +43,7 @@ git clone https://github.com/huy100408/brr && cd brr
 ```
 
 This needs Xcode 16 or newer. It runs the self-test and installs to `/Applications`.
+
+The website lives in `site/`. `npm ci && npm run build` there writes it to `docs/`.
 
 Built by Brian Nguyen. [MIT](LICENSE). Not affiliated with Roblox or Apple.

@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --format=esm --legal-comments=linked --outfile=../docs/site.js",
+    "dev": "esbuild main.js --bundle --format=esm --outfile=../docs/site.js --servedir=../docs --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
